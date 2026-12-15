@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>GIMC Global — Community Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf3e2;--paper:#fffaf0;--ink:#17302f;--teal:#0c3b3c;--teal2:#12514f;--orange:#c75109;--orange2:#e0671f;--gold:#e9a13b;--line:#e7d8bd;--muted:#6b6a5e;--green:#1d7a4f;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--cream);color:var(--ink);padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:900px){body{padding-bottom:0}}
+h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:40px}
+a{color:var(--teal2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:40;background:rgba(251,243,226,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;padding:4px}
+.mark{width:42px;height:42px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:Newsreader,serif;font-weight:700;font-size:20px;flex:none}
+.logo b{font-size:19px;letter-spacing:.02em;display:block;line-height:1}
+.logo small{color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.demo-badge{background:var(--orange);color:#fff;font-weight:800;font-size:11px;letter-spacing:.16em;padding:5px 9px;border-radius:999px}
+nav.desk{display:none;margin-left:auto;gap:4px;align-items:center}
+nav.desk button{background:none;border:0;font-weight:600;padding:8px 11px;border-radius:999px;color:var(--ink)}
+nav.desk button.on{background:var(--teal);color:#fff}
+@media(min-width:900px){nav.desk{display:flex}}
+.iconbtn{margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:20px}
+@media(min-width:900px){.iconbtn{margin-left:8px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;background:var(--orange);color:#fff;text-decoration:none}
+.btn.teal{background:var(--teal)} .btn.ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.small{padding:8px 14px;min-height:38px;font-size:14px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.view{display:none}.view.on{display:block}
+.hero{padding:44px 0 30px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#f3cf8f,transparent 70%)}
+.eyebrow{color:var(--orange);font-weight:800;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(40px,8vw,72px);line-height:.98;margin:14px 0;max-width:12ch;position:relative}
+.hero h1 em{color:var(--orange);font-style:italic}
+.lede{font-size:18px;line-height:1.55;color:#3d4a45;max-width:56ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.hero-grid{display:grid;gap:26px;position:relative}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.35fr .9fr;align-items:center}}
+.conf{background:var(--teal);color:#fdf6e7;border-radius:24px;padding:26px;box-shadow:0 24px 50px rgba(12,59,60,.25)}
+.conf .tag{color:var(--gold);font-weight:800;letter-spacing:.16em;font-size:12px}
+.conf h2{font-size:44px;margin:8px 0 4px}
+.conf p{color:#d8e6dd;line-height:1.55}
+.conf .row{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);padding:11px 0;font-size:14px}
+section{padding:44px 0}
+section h2{font-size:clamp(30px,5vw,44px);margin:8px 0 10px;line-height:1.05}
+.sub{color:var(--muted);line-height:1.6;max-width:62ch}
+.grid{display:grid;gap:16px;margin-top:24px}
+@media(min-width:700px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:23px;margin:6px 0 8px}
+.card p{color:#4c554e;line-height:1.55;margin:0}
+.num{font-family:Newsreader,serif;font-size:34px;color:var(--orange);font-weight:700}
+.dark{background:var(--teal);color:#fdf6e7}.dark .sub{color:#cfe0d4}
+.dark .card{background:#104544;border-color:#1c5a57}.dark .card p{color:#d5e5da}
+.pill{display:inline-block;background:#f6e3c2;color:#8a4a08;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
+.pill.tealp{background:#d9ece5;color:var(--teal)}
+.wa{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.wa .ic{width:46px;height:46px;border-radius:14px;background:#e2f2e4;display:grid;place-items:center;font-size:22px;flex:none}
+.wa b{display:block}.wa small{color:var(--muted)}
+.wa button{margin-left:auto;flex:none}
+.leader{display:flex;gap:14px;align-items:flex-start}
+.avatar{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px}
+.leader small{color:var(--muted);display:block;line-height:1.45}
+.ticker{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:600;font-size:14px}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:16px}}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:none}
+.tabs button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font-weight:700;white-space:nowrap}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+.searchrow input{flex:1;min-width:200px;width:auto}
+.post{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px}
+.post h3{margin:8px 0 6px;font-size:23px}
+.post p{color:#46524b;line-height:1.55}
+.meta{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.actions button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px;min-height:38px}
+.actions button.on{background:var(--teal);color:#fff}
+.replies{margin-top:14px;display:grid;gap:10px}
+.reply{background:#f7ecd4;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+.replyform{display:flex;gap:8px;margin-top:12px}.replyform input{flex:1}
+form.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+.frow{display:grid;gap:14px}@media(min-width:700px){.frow{grid-template-columns:1fr 1fr}}
+.folder{cursor:pointer}
+.folder .files{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.folder.open .files{display:block}
+.file{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0e2c6;font-size:14px}
+.file:last-child{border:0}
+.certbox{background:var(--teal);color:#fdf6e7;border-radius:22px;padding:26px}
+.certbox input{background:#0a3233;border-color:#2a6663;color:#fff}
+.result{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;display:none}
+.result.show{display:block}
+.ok{color:var(--green);font-weight:800}.bad{color:#b3261e;font-weight:800}
+footer{background:var(--teal);color:#d8e6dd;padding:40px 0 30px;margin-top:20px}
+footer b{color:#fff}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,250,240,.97);border-top:1px solid var(--line);display:flex;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottomnav button{flex:1;background:none;border:0;padding:9px 2px 7px;font-size:11px;font-weight:700;color:var(--muted);display:grid;gap:2px;justify-items:center}
+.bottomnav button .bi{font-size:20px;line-height:1}
+.bottomnav button.on{color:var(--orange)}
+@media(min-width:900px){.bottomnav{display:none}}
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.on{display:block}
+.scrim{position:absolute;inset:0;background:rgba(12,40,40,.5)}
+.sheet{position:absolute;left:0;top:0;bottom:0;width:min(340px,88vw);background:var(--paper);overflow-y:auto;padding:20px;display:flex;flex-direction:column}
+.sheet h4{letter-spacing:.14em;font-size:11px;color:var(--muted);text-transform:uppercase;margin:20px 0 6px}
+.sheet .mi{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:11px 10px;border-radius:12px;font-weight:600}
+.sheet .mi:hover,.sheet .mi.on{background:#f3e6cb}
+.membercard{margin-top:auto;background:#f7ecd4;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:12px;align-items:center}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:end center;background:rgba(12,40,40,.55);padding:14px}
+.modal.on{display:grid}
+.modal .box{background:var(--paper);border-radius:22px;padding:24px;width:min(560px,100%);max-height:88vh;overflow-y:auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--teal);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(min-width:900px){.toast{bottom:30px}}
+.note{background:#fdf0d3;border:1px solid #ecd29a;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55}
+.empty{text-align:center;color:var(--muted);padding:36px 10px}
+</style>
+</head>
+<body>
+<header><div class="wrap hbar">
+  <button class="logo" data-go="home" aria-label="GIMC home"><span class="mark">G</span><span><b>GIMC Global</b><small>Indian medics, everywhere</small></span></button>
+  <span class="demo-badge">DEMO</span>
+  <nav class="desk" id="desknav"></nav>
+  <button class="iconbtn" id="drawerbtn" aria-label="Open member workspace">☰</button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="view on" id="view-home">
+  <div class="hero"><div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Global Indian Medical Community</div>
+      <h1>Indian medics, <em>wherever</em> they study.</h1>
+      <p class="lede">One student body connecting Indian medical students and doctors across countries — exam pathways, research, chapters, committees and a group chat that answers at 2 AM before an exam.</p>
+      <div class="cta">
+        <button class="btn" data-go="join">Join GIMC</button>
+        <button class="btn ghost" data-go="forum">Open the Forum</button>
+      </div>
+      <div class="chips" id="countrychips"></div>
+      <p class="meta" style="margin-top:14px">Demo preview — sample content is labelled “Demo”. Forum posts and join submissions save in this browser only.</p>
+    </div>
+    <aside class="conf">
+      <div class="tag">FLAGSHIP CONFERENCE · DEMO DATES</div>
+      <h2>GIMC.27</h2>
+      <p>Every region, chapter and committee together in Hyderabad, with hybrid access for members studying abroad.</p>
+      <div class="row"><span>Host city</span><b>Hyderabad, India</b></div>
+      <div class="row"><span>Format</span><b>In person + hybrid</b></div>
+      <div class="row"><span>Tracks</span><b>Research · Pathways · Leadership</b></div>
+      <div class="row"><span>Status</span><b>Dates to be announced</b></div>
+      <button class="btn" style="margin-top:16px" data-go="events">See events &amp; folders</button>
+    </aside>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="eyebrow">About</div><h2>No Indian medic studies alone.</h2>
+    <p class="sub">GIMC links students in India with Indian medics abroad — so pathway advice, research mentorship and chapter support come from people who have actually walked the route, not forwarded screenshots.</p>
+    <div class="grid c3">
+      <div class="card"><div class="num">01</div><h3>Pathway clarity</h3><p>USMLE, PLAB/UKMLA, AMC and NExT/NEET PG circles with study plans, webinars and mentors who cleared each exam.</p></div>
+      <div class="card"><div class="num">02</div><h3>Research, together</h3><p>Join a committee project and go from idea to abstract to publication with a team, not a blank document.</p></div>
+      <div class="card"><div class="num">03</div><h3>A chapter near you</h3><p>Country chapters abroad and state chapters across India — local events, local people, one global community.</p></div>
+    </div>
+  </div></section>
+
+  <section style="background:#f6ead0"><div class="wrap">
+    <div class="eyebrow">Global Network</div><h2>Six regions, one student body.</h2>
+    <p class="sub">Each region runs its own chapters and group chats, connected through GIMC committees and events. <span class="pill">Demo structure</span></p>
+    <div class="grid c3" id="regions"></div>
+  </div></section>
+
+  <section class="dark"><div class="wrap">
+    <div class="eyebrow" style="color:var(--gold)">Exam Pathways</div><h2>Pick your route. We walk it with you.</h2>
+    <p class="sub">Four pathways, each with study circles, webinars and mentors who cleared the exam.</p>
+    <div class="grid c2" id="pathways"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="eyebrow">Committees</div><h2>Six committees. Pick your work.</h2>
+    <div class="grid c3" id="committees"></div>
+  </div></section>
+
+  <section style="background:#f6ead0"><div class="wrap">
+    <div class="eyebrow">WhatsApp</div><h2>Groups that answer.</h2>
+    <p class="sub">Join buttons attach to the real WhatsApp groups at launch. In this demo they show “link coming soon”.</p>
+    <div class="grid c2" id="wagroups" style="margin-top:20px"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="eyebrow">India Chapters</div><h2>Chapters across India.</h2>
+    <p class="sub">State chapters anchor NExT/NEET PG circles, research clubs and the GIMC.27 host city. <span class="pill">Demo list</span></p>
+    <div class="chips" id="chapters" style="margin-top:18px"></div>
+    <div class="eyebrow" style="margin-top:44px">Partners</div><h2 style="font-size:32px">Built with student bodies.</h2>
+    <div class="grid c3">
+      <div class="card"><h3>University societies</h3><p>Medical student societies co-hosting pathway webinars. <span class="pill">Demo</span></p></div>
+      <div class="card"><h3>Research collectives</h3><p>Student research groups sharing mentors and projects. <span class="pill">Demo</span></p></div>
+      <div class="card"><h3>Alumni mentors</h3><p>Indian doctors abroad guiding the next cohort. <span class="pill">Demo</span></p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- FORUM -->
+<div class="view" id="view-forum">
+  <div class="ticker"><span id="ticker"></span></div>
+  <section style="padding-top:28px"><div class="wrap">
+    <span class="pill tealp">✦ Medical community</span>
+    <h2 style="margin-top:12px">GIMC Forum</h2>
+    <p class="sub">Practical discussions, study strategies and clinical perspectives from the GIMC community. Demo posts are labelled — yours save in this browser.</p>
+    <div class="tabs" id="forumtabs"></div>
+    <div class="searchrow">
+      <input id="forumsearch" type="search" placeholder="Search discussions by keyword…" aria-label="Search discussions">
+      <button class="btn" id="startbtn">+ Start Discussion</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+      <b class="serif" style="font-size:22px">↗ Popular this week</b>
+      <label style="margin-left:auto;font-size:13px">Sort by
+        <select id="forumsort" style="width:auto;padding:8px 10px">
+          <option value="activity">Latest Activity</option><option value="likes">Most Liked</option><option value="replies">Most Replies</option><option value="newest">Newest</option>
+        </select></label>
+    </div>
+    <div id="posts"></div>
+  </div></section>
+</div>
+
+<!-- EVENTS -->
+<div class="view" id="view-events">
+  <section style="padding-top:28px"><div class="wrap">
+    <div class="eyebrow">Events</div><h2>Event folders</h2>
+    <p class="sub">Every event gets a folder: details, resource links, the post-event report and certificates issued. Tap a folder to open it. <span class="pill">Demo events</span></p>
+    <div class="grid c2" id="eventgrid"></div>
+  </div></section>
+</div>
+
+<!-- LEADERSHIP -->
+<div class="view" id="view-leadership">
+  <section style="padding-top:28px"><div class="wrap">
+    <div class="eyebrow">Leadership Directory</div><h2>The people running GIMC.</h2>
+    <p class="sub">Admins, committee leads and chapter heads. Photos replace these avatar placeholders at launch. <span class="pill">Demo leaders</span></p>
+    <div class="searchrow"><input id="leadersearch" type="search" placeholder="Search by name, role, committee or chapter…" aria-label="Search leaders"></div>
+    <div class="grid c2" id="leadergrid"></div>
+  </div></section>
+</div>
+
+<!-- CERTIFICATES -->
+<div class="view" id="view-certificates">
+  <section style="padding-top:28px"><div class="wrap">
+    <div class="eyebrow">Certificates &amp; Letters</div><h2>Verify a certificate.</h2>
+    <p class="sub">Every GIMC certificate carries an ID anyone can check. Try the demo certificate: <b>GIMC-DEMO-0001</b></p>
+    <div class="certbox" style="margin-top:20px">
+      <label style="color:#fdf6e7">Certificate ID
+        <input id="certinput" placeholder="e.g. GIMC-DEMO-0001" autocomplete="off"></label>
+      <button class="btn" id="certbtn" style="margin-top:14px">Verify certificate</button>
+    </div>
+    <div class="result" id="certresult" role="status"></div>
+    <div class="grid c2" style="margin-top:22px">
+      <div class="card"><h3>Issued at events</h3><p>Certificates are issued from each event folder, so attendance and roles stay traceable.</p></div>
+      <div class="card"><h3>Verifiable anywhere</h3><p>Colleges and employers can confirm a certificate by ID — no login, no email chain.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- JOIN -->
+<div class="view" id="view-join">
+  <section style="padding-top:28px"><div class="wrap" style="max-width:760px">
+    <div class="eyebrow">Membership</div><h2>Join GIMC.</h2>
+    <p class="sub">Tell us where you study and which pathway you are on — we will place you in the right chapter and group chats. In this demo, your submission saves only in this browser.</p>
+    <form class="panel" id="joinform" style="margin-top:20px">
+      <div class="frow">
+        <label>Full name<input name="name" required placeholder="Your name"></label>
+        <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+      </div>
+      <div class="frow">
+        <label>College / University<input name="college" required placeholder="Where you study"></label>
+        <label>Country of study
+          <select name="country"><option>India</option><option>USA</option><option>UK</option><option>Australia</option><option>Georgia</option><option>Philippines</option><option>Ukraine</option><option>Other</option></select></label>
+      </div>
+      <div class="frow">
+        <label>Year of study
+          <select name="year"><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Internship</option><option>Graduate / Doctor</option></select></label>
+        <label>Exam pathway
+          <select name="pathway"><option>USMLE · USA</option><option>PLAB / UKMLA · UK</option><option>AMC · Australia</option><option>NExT / NEET PG · India</option><option>Undecided</option></select></label>
+      </div>
+      <label>Committee you want to join
+        <select name="committee"><option>Research &amp; Publications</option><option>Academics &amp; Pathways</option><option>Chapters &amp; Outreach</option><option>Events &amp; Conference</option><option>Media &amp; Design</option><option>Partnerships &amp; Mentorship</option></select></label>
+      <label>Anything we should know? <span style="color:var(--muted);font-weight:400">(optional)</span>
+        <textarea name="note" rows="3" placeholder="Research interests, skills, questions…"></textarea></label>
+      <button class="btn" type="submit">Submit membership form</button>
+      <div class="note" id="joinmsg" style="display:none"></div>
+    </form>
+    <div id="mysubs" style="margin-top:22px"></div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <b class="serif" style="font-size:24px">GIMC Global</b>
+  <p>Indian medics, wherever they study. <span class="demo-badge">DEMO</span></p>
+  <p style="font-size:14px">Shareable demo preview. Sample leaders, posts, events and stats are placeholders; anything you post or submit here is stored only in your own browser.</p>
+  <div class="chips">
+    <button class="chip" data-go="forum">Forum</button><button class="chip" data-go="events">Events</button>
+    <button class="chip" data-go="leadership">Leadership</button><button class="chip" data-go="certificates">Verify certificate</button>
+    <button class="chip" data-go="join">Join GIMC</button>
+  </div>
+</div></footer>
+
+<nav class="bottomnav" id="bottomnav"></nav>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" id="scrim"></div>
+  <aside class="sheet">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="mark">G</span>
+      <span><small style="color:var(--orange);font-weight:800;letter-spacing:.14em">GIMC PORTAL · DEMO</small><br><b class="serif" style="font-size:20px">Member workspace</b></span>
+      <button class="iconbtn" id="drawerclose" aria-label="Close workspace" style="margin-left:auto">✕</button>
+    </div>
+    <div id="drawermenu"></div>
+    <div class="membercard">
+      <span class="avatar" id="mcavatar" style="background:var(--orange);width:48px;height:48px;font-size:16px">GM</span>
+      <span><b id="mcname">Guest Member</b><br><small id="mcid" style="color:var(--muted)">GIMC-DEMO-GUEST</small><br>
+      <span class="pill tealp" style="margin-top:4px">● Demo member</span></span>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="postmodal">
+  <div class="box">
+    <h3 class="serif" style="font-size:28px;margin:0 0 14px">Start a discussion</h3>
+    <form id="postform" style="display:grid;gap:14px">
+      <label>Title<input name="title" required placeholder="What do you want to discuss?"></label>
+      <label>Category
+        <select name="category"><option>Pathways</option><option>Research</option><option>Study Strategy</option><option>Clinical</option><option>Chapters</option><option>Help Needed</option></select></label>
+      <label>Details<textarea name="body" rows="4" required placeholder="Give context so people can actually help…"></textarea></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" type="submit">Post discussion</button>
+        <button class="btn ghost" type="button" id="postcancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function load(k,f){try{var v=localStorage.getItem("gimc-demo-"+k);return v?JSON.parse(v):f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem("gimc-demo-"+k,JSON.stringify(v))}catch(e){}}
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2800)}
+
+/* ---------- static content ---------- */
+var COUNTRIES=["India","USA","UK","Australia","Georgia","Philippines","Ukraine","Nepal","UAE","Germany"];
+$("#countrychips").innerHTML=COUNTRIES.map(function(c){return '<span class="chip">'+c+'</span>'}).join("");
+var REGIONS=[["South Asia","India chapters, NExT/NEET PG circles and the GIMC.27 host city."],
+["North America","Chapters linking MD students to USMLE and AMC mentors."],
+["United Kingdom","PLAB/UKMLA study circles and NHS transition support."],
+["Europe","Indian medics across European universities, one chapter network."],
+["Oceania","AMC pathway circles and Australian chapter events."],
+["Middle East & Beyond","Growing chapters for medics across the Gulf and beyond."]];
+$("#regions").innerHTML=REGIONS.map(function(r){return '<div class="card"><span class="pill tealp">Demo region</span><h3>'+r[0]+'</h3><p>'+r[1]+'</p></div>'}).join("");
+var PATHWAYS=[["USMLE · USA","Step 1 and Step 2 CK circles, UWorld strategy, research and USCE guidance from matched seniors."],
+["PLAB / UKMLA · UK","MLA preparation, PLAB 1 and 2 practice groups, and NHS foundation transition help."],
+["AMC · Australia","AMC MCQ and clinical exam circles with doctors who cleared the Australian pathway."],
+["NExT / NEET PG · India","Subject-wise revision circles, test series discipline and PG counselling guidance."]];
+$("#pathways").innerHTML=PATHWAYS.map(function(p){return '<div class="card"><h3>'+p[0]+'</h3><p>'+p[1]+'</p><button class="btn small" style="margin-top:14px" data-go="join">Join this pathway</button></div>'}).join("");
+var COMMITTEES=[["Research & Publications","Projects, abstracts and manuscripts with structured mentorship."],
+["Academics & Pathways","Webinars, study circles and exam resources for every pathway."],
+["Chapters & Outreach","New chapters, exchanges and partnerships with student bodies worldwide."],
+["Events & Conference","GIMC.27 and year-round events, from planning to post-event reports."],
+["Media & Design","Posters, reels and the GIMC voice across platforms."],
+["Partnerships & Mentorship","Alumni mentors and institutional partnerships that open doors."]];
+$("#committees").innerHTML=COMMITTEES.map(function(c,i){return '<div class="card"><div class="num">0'+(i+1)+'</div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>'}).join("");
+var WA=["Main Community","Announcements","USMLE Circle","AMC Circle","PLAB Circle","Research Circle"];
+$("#wagroups").innerHTML=WA.map(function(g){return '<div class="wa"><span class="ic">💬</span><span><b>'+g+'</b><small>WhatsApp group · demo</small></span><button class="btn small teal" data-wa="'+g+'">Link coming soon</button></div>'}).join("");
+var CHAPTERS=["Delhi","Uttarakhand","Uttar Pradesh","Maharashtra","Telangana (Hyderabad)","Karnataka","Tamil Nadu","West Bengal","Kerala","Rajasthan","Punjab","Madhya Pradesh"];
+$("#chapters").innerHTML=CHAPTERS.map(function(c){return '<span class="chip">'+c+' Chapter</span>'}).join("");
+
+/* ---------- leadership (demo) ---------- */
+var LEADERS=[
+["Aarav Demo","President","Global Executive","India","#c75109"],
+["Meera Demo","Vice President","Global Executive","UK","#12514f"],
+["Kabir Demo","Research Lead","Research & Publications","USA","#7a4a9e"],
+["Ananya Demo","Pathways Lead","Academics & Pathways","Australia","#1d7a4f"],
+["Rohan Demo","Chapters Lead","Chapters & Outreach","Georgia","#b3261e"],
+["Sana Demo","Events Lead","Events & Conference","India · Hyderabad","#0c5a7a"],
+["Vikram Demo","Media Lead","Media & Design","India · Delhi","#8a5a08"],
+["Ishita Demo","Mentorship Lead","Partnerships & Mentorship","Germany","#3f6212"]];
+function initials(n){return n.split(" ").map(function(w){return w[0]}).join("").slice(0,2).toUpperCase()}
+function renderLeaders(q){
+  q=(q||"").toLowerCase();
+  var list=LEADERS.filter(function(l){return !q||l.join(" ").toLowerCase().indexOf(q)>-1});
+  $("#leadergrid").innerHTML=list.length?list.map(function(l){
+    return '<div class="card leader"><span class="avatar" style="background:'+l[4]+'">'+initials(l[0])+'</span><span><b style="font-size:18px">'+l[0]+'</b> <span class="pill">Demo</span><small><b style="color:var(--orange)">'+l[1]+'</b></small><small>'+l[2]+'</small><small>📍 '+l[3]+' · Photo coming at launch</small></span></div>';
+  }).join(""):'<div class="empty">No demo leaders match that search.</div>';
+}
+renderLeaders("");
+$("#leadersearch").addEventListener("input",function(e){renderLeaders(e.target.value)});
+
+/* ---------- events (demo) ---------- */
+var EVENTS=[
+{id:"ev1",title:"GIMC.27 — Flagship Conference",when:"Dates TBA · Hyderabad + hybrid",tag:"Conference",
+ desc:"The annual gathering of every region, chapter and committee: research presentations, pathway panels and leadership elections.",
+ files:[["📄","Conference brochure (demo)","#"],["🎥","Teaser session recording (demo)","#"],["📝","Abstract submission guide (demo)","#"]],
+ report:"Post-event report will appear here after GIMC.27.",certs:["GIMC-DEMO-0001"]},
+{id:"ev2",title:"USMLE Step 1 Strategy Webinar",when:"Demo date · Online",tag:"Pathways",
+ desc:"Matched seniors break down resources, timelines and the mistakes that cost marks.",
+ files:[["🎥","Webinar recording (demo)","#"],["📄","Slide deck (demo)","#"],["📝","Resource checklist (demo)","#"]],
+ report:"Demo report: attendance, questions asked and follow-up circles formed.",certs:["GIMC-DEMO-0002"]},
+{id:"ev3",title:"Research 101: First Abstract Workshop",when:"Demo date · Online",tag:"Research",
+ desc:"From idea to abstract: picking a question, searching literature and writing for a conference.",
+ files:[["📄","Workshop workbook (demo)","#"],["🎥","Session recording (demo)","#"]],
+ report:"Demo report: projects started and mentors assigned.",certs:[]},
+{id:"ev4",title:"AMC Pathway Panel — Australia",when:"Demo date · Online",tag:"Pathways",
+ desc:"Doctors on the Australian pathway answer questions on AMC exams, internships and timelines.",
+ files:[["🎥","Panel recording (demo)","#"],["📝","AMC timeline sheet (demo)","#"]],
+ report:"Demo report: key takeaways and chapter follow-ups.",certs:[]}];
+$("#eventgrid").innerHTML=EVENTS.map(function(e){
+  return '<article class="card folder" data-folder="'+e.id+'" tabindex="0" role="button" aria-expanded="false">'
+  +'<span class="pill">'+e.tag+' · Demo</span><h3>📁 '+e.title+'</h3><p class="meta">'+e.when+'</p><p style="margin-top:8px">'+e.desc+'</p>'
+  +'<p style="margin-top:12px"><b style="color:var(--orange)">Open event folder →</b></p>'
+  +'<div class="files"><b>Resources</b>'+e.files.map(function(f){return '<div class="file"><span>'+f[0]+'</span><span>'+f[1]+'</span><span style="margin-left:auto" class="meta">Demo link</span></div>'}).join("")
+  +'<p style="margin-top:12px"><b>Post-event report:</b> '+e.report+'</p>'
+  +'<p style="margin-top:8px"><b>Certificates issued:</b> '+(e.certs.length?e.certs.join(", "):"None yet")+'</p></div></article>';
+}).join("");
+document.querySelectorAll("[data-folder]").forEach(function(el){
+  function tog(){el.classList.toggle("open");el.setAttribute("aria-expanded",el.classList.contains("open"))}
+  el.addEventListener("click",tog);
+  el.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tog()}});
+});
+
+/* ---------- certificates ---------- */
+var CERTS={"GIMC-DEMO-0001":{name:"Demo Member",what:"GIMC.27 Conference Participation (Demo)",date:"Demo issue date",by:"GIMC Global — Events & Conference"},
+"GIMC-DEMO-0002":{name:"Demo Member",what:"USMLE Step 1 Strategy Webinar (Demo)",date:"Demo issue date",by:"GIMC Global — Academics & Pathways"}};
+function verifyCert(){
+  var id=$("#certinput").value.trim().toUpperCase(),box=$("#certresult");
+  box.classList.add("show");
+  if(!id){box.innerHTML='<p class="bad">Enter a certificate ID first.</p>';return}
+  var c=CERTS[id];
+  box.innerHTML=c
+   ?'<p class="ok">✓ Verified — this is a genuine GIMC certificate record (demo).</p><h3 class="serif" style="font-size:26px;margin:10px 0 4px">'+esc(c.what)+'</h3><p><b>Issued to:</b> '+esc(c.name)+'<br><b>Certificate ID:</b> '+esc(id)+'<br><b>Issued by:</b> '+esc(c.by)+'<br><b>Date:</b> '+esc(c.date)+'</p>'
+   :'<p class="bad">✕ No certificate found for “'+esc(id)+'”.</p><p>Check the ID and try again. Demo IDs: GIMC-DEMO-0001, GIMC-DEMO-0002.</p>';
+}
+$("#certbtn").addEventListener("click",verifyCert);
+$("#certinput").addEventListener("keydown",function(e){if(e.key==="Enter")verifyCert()});
+
+/* ---------- forum ---------- */
+var SEED=[
+{id:"s1",title:"Biostatistics 101 — where to start for research",cat:"Research",author:"Demo Member",when:"Demo post",body:"Sharing a beginner-friendly route into biostatistics for anyone starting their first project: concepts first, software second. What worked for you?",likes:14,dislikes:0,helpful:true,replies:[{a:"Demo Member",t:"Start with study designs before any test — everything else clicks after that."},{a:"Demo Member",t:"Seconding this. Then learn one software properly instead of five badly."}]},
+{id:"s2",title:"USMLE Step 1 in final year — realistic timeline?",cat:"Pathways",author:"Demo Member",when:"Demo post",body:"Final-year student aiming for Step 1 alongside postings. How many dedicated weeks did you actually need, and what did you drop?",likes:11,dislikes:1,helpful:true,replies:[{a:"Demo Member",t:"Protect 6–8 dedicated weeks; parallel prep only works if your basics are already strong."}]},
+{id:"s3",title:"How do chapters run journal clubs?",cat:"Chapters",author:"Demo Member",when:"Demo post",body:"Our chapter wants a monthly journal club that people actually attend. Format, paper selection, who presents?",likes:6,dislikes:0,helpful:false,replies:[]},
+{id:"s4",title:"AMC vs PLAB — deciding between Australia and UK",cat:"Help Needed",author:"Demo Member",when:"Demo post",body:"Torn between the AMC and PLAB routes. Cost, timeline, training bottlenecks — what decided it for you?",likes:9,dislikes:0,helpful:false,replies:[]},
+{id:"s5",title:"Revision system that survived internship",cat:"Study Strategy",author:"Demo Member",when:"Demo post",body:"Spaced repetition with 20-minute daily blocks kept my NExT prep alive through internship. Full system inside.",likes:18,dislikes:0,helpful:true,replies:[{a:"Demo Member",t:"The 20-minute floor is the trick — never zero, even on duty days."},{a:"Demo Member",t:"Trying this from tomorrow."},{a:"Demo Member",t:"Which app did you use for cards?"}]}];
+var posts=load("posts",null);
+if(!posts){posts=SEED;save("posts",posts)}
+var votes=load("votes",{}),marks=load("marks",{});
+var tab="foryou";
+var TABS=[["foryou","For You"],["latest","Latest"],["popular","Popular"],["helpful","Helpful"],["unanswered","Unanswered"],["bookmarked","Bookmarked"]];
+$("#forumtabs").innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(t[0]===tab?"on":"")+'">'+t[1]+'</button>'}).join("");
+$("#ticker").textContent="NEWS · GIMC.27 Hyderabad — dates to be announced · Pathway webinars every month · New chapters forming — join to start yours · Demo preview: posts save in your browser · ";
+function visiblePosts(){
+  var q=$("#forumsearch").value.trim().toLowerCase(),sort=$("#forumsort").value;
+  var list=posts.filter(function(p){
+    if(q&&(p.title+" "+p.body+" "+p.cat).toLowerCase().indexOf(q)<0)return false;
+    if(tab==="helpful")return p.helpful||p.likes>=10;
+    if(tab==="unanswered")return p.replies.length===0;
+    if(tab==="bookmarked")return !!marks[p.id];
+    if(tab==="popular")return p.likes>=6;
+    return true;
+  });
+  list=list.slice();
+  if(tab==="latest"||sort==="newest"){/* posts are stored newest-first */}
+  else if(sort==="likes")list.sort(function(a,b){return b.likes-a.likes});
+  else if(sort==="replies")list.sort(function(a,b){return b.replies.length-a.replies.length});
+  else list.sort(function(a,b){return (b.likes+b.replies.length*2)-(a.likes+a.replies.length*2)});
+  return list;
+}
+function renderPosts(){
+  var list=visiblePosts();
+  $("#posts").innerHTML=list.length?list.map(function(p){
+    var v=votes[p.id]||0;
+    return '<article class="post"><span class="pill tealp">'+esc(p.cat)+'</span> <span class="meta">· '+esc(p.when)+' · '+esc(p.author)+'</span>'
+    +'<h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p>'
+    +'<div class="actions">'
+    +'<button data-act="like" data-id="'+p.id+'" class="'+(v===1?"on":"")+'" aria-label="Like">👍 '+p.likes+'</button>'
+    +'<button data-act="dislike" data-id="'+p.id+'" class="'+(v===-1?"on":"")+'" aria-label="Dislike">👎 '+p.dislikes+'</button>'
+    +'<button data-act="replies" data-id="'+p.id+'">💬 '+p.replies.length+' replies</button>'
+    +'<button data-act="bookmark" data-id="'+p.id+'" class="'+(marks[p.id]?"on":"")+'" aria-label="Bookmark">'+(marks[p.id]?"🔖 Saved":"🔖 Bookmark")+'</button>'
+    +'</div><div class="replies" id="replies-'+p.id+'" style="display:none">'
+    +p.replies.map(function(r){return '<div class="reply"><b>'+esc(r.a)+'</b><br>'+esc(r.t)+'</div>'}).join("")
+    +'<form class="replyform" data-reply="'+p.id+'"><input name="t" required placeholder="Write a reply…" aria-label="Write a reply"><button class="btn small teal" type="submit">Reply</button></form>'
+    +'</div></article>';
+  }).join(""):'<div class="empty">No discussions here yet.<br><button class="btn small" style="margin-top:14px" onclick="document.getElementById(\'startbtn\').click()">Start the first one</button></div>';
+}
+renderPosts();
+$("#forumtabs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-tab]");if(!b)return;tab=b.dataset.tab;
+  document.querySelectorAll("#forumtabs button").forEach(function(x){x.classList.toggle("on",x.dataset.tab===tab)});
+  renderPosts();
+});
+$("#forumsearch").addEventListener("input",renderPosts);
+$("#forumsort").addEventListener("change",renderPosts);
+$("#posts").addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;
+  var p=posts.find(function(x){return x.id===b.dataset.id});if(!p)return;
+  var act=b.dataset.act,open=null;
+  var box=document.getElementById("replies-"+p.id);
+  if(act==="replies"){box.style.display=box.style.display==="none"?"grid":"none";return}
+  if(box&&box.style.display!=="none")open=p.id;
+  if(act==="like"||act==="dislike"){
+    var want=act==="like"?1:-1,cur=votes[p.id]||0;
+    if(cur===1)p.likes--; if(cur===-1)p.dislikes--;
+    if(cur===want){delete votes[p.id]}else{votes[p.id]=want;if(want===1)p.likes++;else p.dislikes++}
+    save("votes",votes);save("posts",posts);
+  }
+  if(act==="bookmark"){marks[p.id]=!marks[p.id];if(!marks[p.id])delete marks[p.id];save("marks",marks);toast(marks[p.id]?"Bookmarked — find it in the Bookmarked tab":"Bookmark removed")}
+  renderPosts();
+  if(open){var nb=document.getElementById("replies-"+open);if(nb)nb.style.display="grid"}
+});
+$("#posts").addEventListener("submit",function(e){
+  var f=e.target.closest("[data-reply]");if(!f)return;e.preventDefault();
+  var p=posts.find(function(x){return x.id===f.dataset.reply});if(!p)return;
+  p.replies.push({a:memberName(),t:f.t.value.trim()});save("posts",posts);renderPosts();
+  var nb=document.getElementById("replies-"+p.id);if(nb)nb.style.display="grid";
+  toast("Reply posted");
+});
+$("#startbtn").addEventListener("click",function(){$("#postmodal").classList.add("on")});
+$("#postcancel").addEventListener("click",function(){$("#postmodal").classList.remove("on")});
+$("#postmodal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("on")});
+$("#postform").addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target;
+  posts.unshift({id:"u"+Date.now(),title:f.title.value.trim(),cat:f.category.value,author:memberName(),when:"Just now · saved in this browser",body:f.body.value.trim(),likes:0,dislikes:0,helpful:false,replies:[]});
+  save("posts",posts);f.reset();$("#postmodal").classList.remove("on");
+  tab="latest";document.querySelectorAll("#forumtabs button").forEach(function(x){x.classList.toggle("on",x.dataset.tab==="latest")});
+  renderPosts();toast("Discussion posted");
+});
+
+/* ---------- join ---------- */
+var subs=load("subs",[]);
+function memberName(){return subs.length?subs[subs.length-1].name:"Guest Member"}
+function renderSubs(){
+  $("#mysubs").innerHTML=subs.length?'<h3 class="serif" style="font-size:24px">Your demo submissions ('+subs.length+')</h3>'+subs.map(function(s){
+    return '<div class="card" style="margin-bottom:10px"><b>'+esc(s.name)+'</b> · '+esc(s.pathway)+'<br><small class="meta">'+esc(s.college)+' · '+esc(s.country)+' · '+esc(s.committee)+' · saved in this browser</small></div>';
+  }).join(""):"";
+  if(subs.length){var s=subs[subs.length-1];$("#mcname").textContent=s.name;$("#mcavatar").textContent=initials(s.name);$("#mcid").textContent="GIMC-DEMO-"+String(subs.length).padStart(4,"0")}
+}
+renderSubs();
+$("#joinform").addEventListener("submit",function(e){
+  e.preventDefault();var f=e.target,d={};
+  ["name","email","college","country","year","pathway","committee","note"].forEach(function(k){d[k]=f[k].value.trim()});
+  subs.push(d);save("subs",subs);renderSubs();f.reset();
+  var m=$("#joinmsg");m.style.display="block";
+  m.innerHTML="<b>Welcome to GIMC, "+esc(d.name.split(" ")[0])+"!</b> Demo submission saved in this browser. At launch this goes to the real membership database and your chapter team reaches out.";
+  toast("Membership form submitted (demo)");
+  m.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* ---------- navigation & drawer ---------- */
+var NAV=[["home","Home","⌂"],["forum","Forum","💬"],["events","Events","📅"],["leadership","Leaders","👥"],["certificates","Certificates","🏅"],["join","Join","✚"]];
+$("#desknav").innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'">'+n[1]+'</button>'}).join("");
+$("#bottomnav").innerHTML=NAV.map(function(n){return '<button data-go="'+n[0]+'"><span class="bi">'+n[2]+'</span>'+n[1]+'</button>'}).join("");
+var MENU=[["Main",[["home","⌂ Dashboard"],["forum","💬 Community Forum"],["leadership","👥 Leadership Directory"]]],
+["Participation & Growth",[["events","📅 Events & Folders"],["join","✚ Join / Conduct Events"],["forum","🧭 Explore Projects"]]],
+["My GIMC",[["join","🪪 Member Profile"],["certificates","🏅 Certificates & Letters"],["leadership","⭐ Leaderboard"]]],
+["More",[["home","🌐 Global Network"],["certificates","✔ Verify a Certificate"],["join","🛟 Help & Support"]]]];
+$("#drawermenu").innerHTML=MENU.map(function(g){
+  return '<h4>'+g[0]+'</h4>'+g[1].map(function(i){return '<button class="mi" data-go="'+i[0]+'">'+i[1]+'</button>'}).join("");
+}).join("");
+function go(view){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+view)});
+  document.querySelectorAll("[data-go]").forEach(function(b){b.classList.toggle("on",b.dataset.go===view)});
+  $("#drawer").classList.remove("on");window.scrollTo({top:0});
+}
+document.addEventListener("click",function(e){
+  var wa=e.target.closest("[data-wa]");
+  if(wa){toast(wa.dataset.wa+" — WhatsApp invite link coming soon (demo)");return}
+  var b=e.target.closest("[data-go]");if(b)go(b.dataset.go);
+});
+$("#drawerbtn").addEventListener("click",function(){$("#drawer").classList.add("on")});
+$("#drawerclose").addEventListener("click",function(){$("#drawer").classList.remove("on")});
+$("#scrim").addEventListener("click",function(){$("#drawer").classList.remove("on")});
+go("home");
+</script>
+</body>
+</html>
