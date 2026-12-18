@@ -158,7 +158,7 @@ async function load() {
     recomputeActive();
     merge(shardData.flat());
     render();
-    statusEl.textContent = "● Live — refreshes every 20 seconds";
+    statusEl.textContent = "● Live — refreshes every 5 seconds";
   } catch (e) {
     statusEl.textContent = "○ Offline — showing saved messages, retrying…";
   }
@@ -191,7 +191,7 @@ document.getElementById("form").onsubmit = async e => {
     merge([mine]); render();
     input.value = "";
     await push(mine);             // push() reloads latest first, so we don't overwrite others
-    statusEl.textContent = "● Live — refreshes every 20 seconds";
+    statusEl.textContent = "● Live — refreshes every 5 seconds";
   } catch (err) {
     merge([mine]); render(); input.value = "";
     statusEl.textContent = "○ Could not reach the store — message saved on this device, will retry";
@@ -203,7 +203,7 @@ document.getElementById("form").onsubmit = async e => {
 
 paintNames(); render();
 if (gate.style.display === "none") load();
-setInterval(() => { if (!document.hidden && gate.style.display === "none") load(); }, 20000);
+setInterval(() => { if (!document.hidden && gate.style.display === "none") load(); }, 5000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 </script>
 </body>
